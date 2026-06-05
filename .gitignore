@@ -1,0 +1,9 @@
+# Configs pessoais não vão pro repositório
+.zshrc.local
+
+# Backups gerados pelos scripts
+*.backup.*
+
+# OS
+.DS_Store
+Thumbs.db

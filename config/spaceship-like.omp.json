@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 2,
+  "final_space": true,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "time",
+          "style": "plain",
+          "foreground": "#FFD700",
+          "properties": { "time_format": "15:04:05" }
+        },
+        {
+          "type": "session",
+          "style": "plain",
+          "foreground": "#FFA500",
+          "template": " {{ .UserName }} "
+        },
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "#00BFFF",
+          "properties": { "style": "agnoster_short" },
+          "template": "{{ .Path }} "
+        },
+        {
+          "type": "node",
+          "style": "plain",
+          "foreground": "#90EE90",
+          "template": "  {{ .Full }} "
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "#FF69B4",
+          "properties": {
+            "fetch_status": true,
+            "branch_icon": " "
+          },
+          "template": " {{ .HEAD }}{{ if or (.Working.Changed) (.Staging.Changed) }}*{{ end }} "
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#00FF7F",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#FF4500{{ end }}"
+          ],
+          "template": "❯"
+        }
+      ]
+    }
+  ]
+}
